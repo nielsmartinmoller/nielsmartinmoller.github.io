@@ -1,0 +1,58 @@
+name = "calabis-conjectures-for-hypersurfaces"
+defaultTargets = ["Definitions", "Lemma7", "Lemma8", "Proposition9", "Lemma10", "Lemma11", "Lemma12", "Lemma13", "Proposition14", "Profile", "Completeness", "SphereSimplyConnected", "Theorem1", "HolomorphicProfile", "Proposition16", "Theorem15", "DefinitionChecks"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Definitions"
+
+[[lean_lib]]
+name = "Lemma7"
+
+[[lean_lib]]
+name = "Lemma8"
+
+[[lean_lib]]
+name = "Proposition9"
+
+[[lean_lib]]
+name = "Lemma10"
+
+[[lean_lib]]
+name = "Lemma11"
+
+[[lean_lib]]
+name = "Lemma12"
+
+[[lean_lib]]
+name = "Lemma13"
+
+[[lean_lib]]
+name = "Proposition14"
+
+[[lean_lib]]
+name = "Profile"
+
+[[lean_lib]]
+name = "Completeness"
+
+[[lean_lib]]
+name = "SphereSimplyConnected"
+
+[[lean_lib]]
+name = "Theorem1"
+
+[[lean_lib]]
+name = "HolomorphicProfile"
+
+[[lean_lib]]
+name = "Proposition16"
+
+[[lean_lib]]
+name = "Theorem15"
+
+[[lean_lib]]
+name = "DefinitionChecks"
