@@ -294,7 +294,7 @@
         </label>
 
         <label class="ctrl-item">
-          <input id="chkSpin" type="checkbox" />
+          <input id="chkSpin" type="checkbox" checked />
           <span>Auto-rotate</span>
         </label>
       </div>
@@ -1038,7 +1038,7 @@ let phiCam = 0.36;
 let distCam = 0.76;
 let lookTarget = [0, 0, 0];
 let opacity = 0.46;
-let showSphere = true, showBoundary = true, showGrid = true, autoSpin = false;
+let showSphere = true, showBoundary = true, showGrid = true, autoSpin = true;
 
 function loadStage(idx) {
   activeStage = idx;
@@ -1279,19 +1279,30 @@ document.getElementById("opacitySlider").addEventListener("input", e => {
 document.getElementById("chkSphere").addEventListener("change", e => { showSphere = e.target.checked; draw(); });
 document.getElementById("chkBoundary").addEventListener("change", e => { showBoundary = e.target.checked; draw(); });
 document.getElementById("chkGrid").addEventListener("change", e => { showGrid = e.target.checked; draw(); });
+let spinRaf = 0;
+function startSpin() {
+  if (!spinRaf && autoSpin) spinRaf = requestAnimationFrame(spinLoop);
+}
+const paramSpin = urlParams.get("autorotate") ?? urlParams.get("spin");
+if (paramSpin === "0" || paramSpin === "false") {
+  autoSpin = false;
+  document.getElementById("chkSpin").checked = false;
+}
 document.getElementById("chkSpin").addEventListener("change", e => {
   autoSpin = e.target.checked;
-  if (autoSpin) requestAnimationFrame(spinLoop);
+  if (autoSpin) startSpin();
 });
 function spinLoop() {
+  spinRaf = 0;
   if (!autoSpin) return;
   if (!dragging) { thetaCam += 0.007; draw(); }
-  requestAnimationFrame(spinLoop);
+  spinRaf = requestAnimationFrame(spinLoop);
 }
 
 window.addEventListener("resize", draw);
 const paramStage = parseInt(urlParams.get("stage"), 10);
 loadStage(Number.isInteger(paramStage) && paramStage >= 0 && paramStage < STAGES.length ? paramStage : 1);
+startSpin();
 </script>
 </body>
 </html>
