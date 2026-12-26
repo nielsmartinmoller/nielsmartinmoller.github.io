@@ -1,3 +1,5 @@
+[Back to: Niels Martin Møller - Lean formalizations](https://nielsmartinmoller.github.io/lean.html)
+
 # Lean verification of "Calabi's Conjectures for Hypersurfaces"
 
 Paper by Niels Martin Møller. Theorem 1, Corollary 2 and the case n = 2 (Theorem 15, Nadirashvili's theorem)
